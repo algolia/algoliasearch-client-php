@@ -96,6 +96,7 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
         'enableReRanking' => 'bool',
         'reRankingApplyFilter' => '\Algolia\AlgoliaSearch\Model\Search\ReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
         'facet' => 'string',
         'indexName' => 'string',
         'facetQuery' => 'string',
@@ -185,6 +186,7 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
         'enableReRanking' => null,
         'reRankingApplyFilter' => null,
         'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
         'facet' => null,
         'indexName' => null,
         'facetQuery' => null,
@@ -275,6 +277,7 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
         'enableReRanking' => 'enableReRanking',
         'reRankingApplyFilter' => 'reRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
         'facet' => 'facet',
         'indexName' => 'indexName',
         'facetQuery' => 'facetQuery',
@@ -364,6 +367,7 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
         'enableReRanking' => 'setEnableReRanking',
         'reRankingApplyFilter' => 'setReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
         'facet' => 'setFacet',
         'indexName' => 'setIndexName',
         'facetQuery' => 'setFacetQuery',
@@ -453,6 +457,7 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
         'enableReRanking' => 'getEnableReRanking',
         'reRankingApplyFilter' => 'getReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
         'facet' => 'getFacet',
         'indexName' => 'getIndexName',
         'facetQuery' => 'getFacetQuery',
@@ -701,6 +706,9 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
         }
         if (isset($data['allowReRankingOnPersonalization'])) {
             $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
         if (isset($data['facet'])) {
             $this->container['facet'] = $data['facet'];
@@ -2623,6 +2631,30 @@ class SearchForFacets extends AbstractModel implements ModelInterface, \ArrayAcc
     public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
     {
         $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

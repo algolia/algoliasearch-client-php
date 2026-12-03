@@ -95,6 +95,7 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'bool',
         'reRankingApplyFilter' => '\Algolia\AlgoliaSearch\Model\Search\ReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
         'cursor' => 'string',
         'params' => 'string',
     ];
@@ -180,6 +181,7 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => null,
         'reRankingApplyFilter' => null,
         'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
         'cursor' => null,
         'params' => null,
     ];
@@ -266,6 +268,7 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'enableReRanking',
         'reRankingApplyFilter' => 'reRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
         'cursor' => 'cursor',
         'params' => 'params',
     ];
@@ -351,6 +354,7 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'setEnableReRanking',
         'reRankingApplyFilter' => 'setReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
         'cursor' => 'setCursor',
         'params' => 'setParams',
     ];
@@ -436,6 +440,7 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'getEnableReRanking',
         'reRankingApplyFilter' => 'getReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
         'cursor' => 'getCursor',
         'params' => 'getParams',
     ];
@@ -678,6 +683,9 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
         }
         if (isset($data['allowReRankingOnPersonalization'])) {
             $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
         if (isset($data['cursor'])) {
             $this->container['cursor'] = $data['cursor'];
@@ -2555,6 +2563,30 @@ class BrowseParams extends AbstractModel implements ModelInterface, \ArrayAccess
     public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
     {
         $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

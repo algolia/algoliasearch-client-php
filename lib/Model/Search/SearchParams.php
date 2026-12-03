@@ -96,6 +96,7 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'bool',
         'reRankingApplyFilter' => '\Algolia\AlgoliaSearch\Model\Search\ReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
     ];
 
     /**
@@ -180,6 +181,7 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => null,
         'reRankingApplyFilter' => null,
         'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
     ];
 
     /**
@@ -265,6 +267,7 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'enableReRanking',
         'reRankingApplyFilter' => 'reRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
     ];
 
     /**
@@ -349,6 +352,7 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'setEnableReRanking',
         'reRankingApplyFilter' => 'setReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
     ];
 
     /**
@@ -433,6 +437,7 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
         'enableReRanking' => 'getEnableReRanking',
         'reRankingApplyFilter' => 'getReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
     ];
 
     /**
@@ -676,6 +681,9 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
         }
         if (isset($data['allowReRankingOnPersonalization'])) {
             $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
     }
 
@@ -2571,6 +2579,30 @@ class SearchParams extends AbstractModel implements ModelInterface, \ArrayAccess
     public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
     {
         $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

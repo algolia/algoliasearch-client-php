@@ -96,6 +96,7 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
         'enableReRanking' => 'bool',
         'reRankingApplyFilter' => '\Algolia\AlgoliaSearch\Model\Search\ReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
         'indexName' => 'string',
         'type' => '\Algolia\AlgoliaSearch\Model\Search\SearchTypeDefault',
         'extensions' => '\Algolia\AlgoliaSearch\Model\Search\SearchExtensions',
@@ -183,6 +184,7 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
         'enableReRanking' => null,
         'reRankingApplyFilter' => null,
         'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
         'indexName' => null,
         'type' => null,
         'extensions' => null,
@@ -271,6 +273,7 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
         'enableReRanking' => 'enableReRanking',
         'reRankingApplyFilter' => 'reRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
         'indexName' => 'indexName',
         'type' => 'type',
         'extensions' => 'extensions',
@@ -358,6 +361,7 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
         'enableReRanking' => 'setEnableReRanking',
         'reRankingApplyFilter' => 'setReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
         'indexName' => 'setIndexName',
         'type' => 'setType',
         'extensions' => 'setExtensions',
@@ -445,6 +449,7 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
         'enableReRanking' => 'getEnableReRanking',
         'reRankingApplyFilter' => 'getReRankingApplyFilter',
         'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
         'indexName' => 'getIndexName',
         'type' => 'getType',
         'extensions' => 'getExtensions',
@@ -691,6 +696,9 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
         }
         if (isset($data['allowReRankingOnPersonalization'])) {
             $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
         if (isset($data['indexName'])) {
             $this->container['indexName'] = $data['indexName'];
@@ -2601,6 +2609,30 @@ class SearchForHits extends AbstractModel implements ModelInterface, \ArrayAcces
     public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
     {
         $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

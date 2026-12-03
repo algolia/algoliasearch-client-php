@@ -97,6 +97,7 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'automaticFacetFilters' => '\Algolia\AlgoliaSearch\Model\Search\AutomaticFacetFilters',
         'automaticOptionalFacetFilters' => '\Algolia\AlgoliaSearch\Model\Search\AutomaticFacetFilters',
         'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
     ];
 
     /**
@@ -182,6 +183,7 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'automaticFacetFilters' => null,
         'automaticOptionalFacetFilters' => null,
         'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
     ];
 
     /**
@@ -268,6 +270,7 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'automaticFacetFilters' => 'automaticFacetFilters',
         'automaticOptionalFacetFilters' => 'automaticOptionalFacetFilters',
         'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
     ];
 
     /**
@@ -353,6 +356,7 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'automaticFacetFilters' => 'setAutomaticFacetFilters',
         'automaticOptionalFacetFilters' => 'setAutomaticOptionalFacetFilters',
         'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
     ];
 
     /**
@@ -438,6 +442,7 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'automaticFacetFilters' => 'getAutomaticFacetFilters',
         'automaticOptionalFacetFilters' => 'getAutomaticOptionalFacetFilters',
         'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
     ];
 
     /**
@@ -684,6 +689,9 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         }
         if (isset($data['allowReRankingOnPersonalization'])) {
             $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
     }
 
@@ -2603,6 +2611,30 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
     public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
     {
         $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

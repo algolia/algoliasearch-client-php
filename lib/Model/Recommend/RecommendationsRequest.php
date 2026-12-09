@@ -23,8 +23,8 @@ class RecommendationsRequest extends AbstractModel implements ModelInterface, \A
         'indexName' => 'string',
         'threshold' => 'float',
         'maxRecommendations' => 'int',
-        'queryParameters' => '\Algolia\AlgoliaSearch\Model\Recommend\RecommendSearchParams',
-        'model' => '\Algolia\AlgoliaSearch\Model\Recommend\LookingSimilarModel',
+        'queryParameters' => '\Algolia\AlgoliaSearch\Model\Recommend\RecommendedForYouQueryParameters',
+        'model' => '\Algolia\AlgoliaSearch\Model\Recommend\RecommendedForYouModel',
         'objectID' => 'string',
         'fallbackParameters' => '\Algolia\AlgoliaSearch\Model\Recommend\FallbackParams',
         'facetName' => 'string',
@@ -209,6 +209,9 @@ class RecommendationsRequest extends AbstractModel implements ModelInterface, \A
         if (!isset($this->container['threshold']) || null === $this->container['threshold']) {
             $invalidProperties[] = "'threshold' can't be null";
         }
+        if (!isset($this->container['queryParameters']) || null === $this->container['queryParameters']) {
+            $invalidProperties[] = "'queryParameters' can't be null";
+        }
         if (!isset($this->container['model']) || null === $this->container['model']) {
             $invalidProperties[] = "'model' can't be null";
         }
@@ -308,7 +311,7 @@ class RecommendationsRequest extends AbstractModel implements ModelInterface, \A
     /**
      * Gets queryParameters.
      *
-     * @return null|RecommendSearchParams
+     * @return RecommendedForYouQueryParameters
      */
     public function getQueryParameters()
     {
@@ -318,7 +321,7 @@ class RecommendationsRequest extends AbstractModel implements ModelInterface, \A
     /**
      * Sets queryParameters.
      *
-     * @param null|RecommendSearchParams $queryParameters queryParameters
+     * @param RecommendedForYouQueryParameters $queryParameters queryParameters
      *
      * @return self
      */
@@ -332,7 +335,7 @@ class RecommendationsRequest extends AbstractModel implements ModelInterface, \A
     /**
      * Gets model.
      *
-     * @return LookingSimilarModel
+     * @return RecommendedForYouModel
      */
     public function getModel()
     {
@@ -342,7 +345,7 @@ class RecommendationsRequest extends AbstractModel implements ModelInterface, \A
     /**
      * Sets model.
      *
-     * @param LookingSimilarModel $model model
+     * @param RecommendedForYouModel $model model
      *
      * @return self
      */

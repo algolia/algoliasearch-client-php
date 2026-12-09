@@ -25,6 +25,7 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
         'alternatives' => 'bool',
         'context' => 'string',
         'filters' => 'string',
+        'excludeContexts' => 'string[]',
     ];
 
     /**
@@ -38,6 +39,7 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
         'alternatives' => null,
         'context' => null,
         'filters' => null,
+        'excludeContexts' => null,
     ];
 
     /**
@@ -52,6 +54,7 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
         'alternatives' => 'alternatives',
         'context' => 'context',
         'filters' => 'filters',
+        'excludeContexts' => 'excludeContexts',
     ];
 
     /**
@@ -65,6 +68,7 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
         'alternatives' => 'setAlternatives',
         'context' => 'setContext',
         'filters' => 'setFilters',
+        'excludeContexts' => 'setExcludeContexts',
     ];
 
     /**
@@ -78,6 +82,7 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
         'alternatives' => 'getAlternatives',
         'context' => 'getContext',
         'filters' => 'getFilters',
+        'excludeContexts' => 'getExcludeContexts',
     ];
 
     /**
@@ -108,6 +113,9 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
         }
         if (isset($data['filters'])) {
             $this->container['filters'] = $data['filters'];
+        }
+        if (isset($data['excludeContexts'])) {
+            $this->container['excludeContexts'] = $data['excludeContexts'];
         }
     }
 
@@ -299,6 +307,30 @@ class Condition extends AbstractModel implements ModelInterface, \ArrayAccess, \
     public function setFilters($filters)
     {
         $this->container['filters'] = $filters;
+
+        return $this;
+    }
+
+    /**
+     * Gets excludeContexts.
+     *
+     * @return null|string[]
+     */
+    public function getExcludeContexts()
+    {
+        return $this->container['excludeContexts'] ?? null;
+    }
+
+    /**
+     * Sets excludeContexts.
+     *
+     * @param null|string[] $excludeContexts Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches. Requires `context`.
+     *
+     * @return self
+     */
+    public function setExcludeContexts($excludeContexts)
+    {
+        $this->container['excludeContexts'] = $excludeContexts;
 
         return $this;
     }

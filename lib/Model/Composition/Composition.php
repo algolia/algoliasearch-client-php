@@ -25,6 +25,7 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
         'description' => 'string',
         'behavior' => '\Algolia\AlgoliaSearch\Model\Composition\CompositionBehavior',
         'sortingStrategy' => 'array<string,string>',
+        'metadata' => '\Algolia\AlgoliaSearch\Model\Composition\CompositionMetadata',
     ];
 
     /**
@@ -38,6 +39,7 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
         'description' => null,
         'behavior' => null,
         'sortingStrategy' => null,
+        'metadata' => null,
     ];
 
     /**
@@ -52,6 +54,7 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
         'description' => 'description',
         'behavior' => 'behavior',
         'sortingStrategy' => 'sortingStrategy',
+        'metadata' => '_metadata',
     ];
 
     /**
@@ -65,6 +68,7 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
         'description' => 'setDescription',
         'behavior' => 'setBehavior',
         'sortingStrategy' => 'setSortingStrategy',
+        'metadata' => 'setMetadata',
     ];
 
     /**
@@ -78,6 +82,7 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
         'description' => 'getDescription',
         'behavior' => 'getBehavior',
         'sortingStrategy' => 'getSortingStrategy',
+        'metadata' => 'getMetadata',
     ];
 
     /**
@@ -108,6 +113,9 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
         }
         if (isset($data['sortingStrategy'])) {
             $this->container['sortingStrategy'] = $data['sortingStrategy'];
+        }
+        if (isset($data['metadata'])) {
+            $this->container['metadata'] = $data['metadata'];
         }
     }
 
@@ -311,6 +319,30 @@ class Composition extends AbstractModel implements ModelInterface, \ArrayAccess,
     public function setSortingStrategy($sortingStrategy)
     {
         $this->container['sortingStrategy'] = $sortingStrategy;
+
+        return $this;
+    }
+
+    /**
+     * Gets metadata.
+     *
+     * @return null|CompositionMetadata
+     */
+    public function getMetadata()
+    {
+        return $this->container['metadata'] ?? null;
+    }
+
+    /**
+     * Sets metadata.
+     *
+     * @param null|CompositionMetadata $metadata metadata
+     *
+     * @return self
+     */
+    public function setMetadata($metadata)
+    {
+        $this->container['metadata'] = $metadata;
 
         return $this;
     }

@@ -22,6 +22,7 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
     protected static $modelTypes = [
         'objectID' => 'string',
         'appliedRules' => '\Algolia\AlgoliaSearch\Model\Composition\CompositionRunAppliedRules[]',
+        'nbInnerQueries' => 'int',
     ];
 
     /**
@@ -32,6 +33,7 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
     protected static $modelFormats = [
         'objectID' => null,
         'appliedRules' => null,
+        'nbInnerQueries' => null,
     ];
 
     /**
@@ -43,6 +45,7 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
     protected static $attributeMap = [
         'objectID' => 'objectID',
         'appliedRules' => 'appliedRules',
+        'nbInnerQueries' => 'nbInnerQueries',
     ];
 
     /**
@@ -53,6 +56,7 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
     protected static $setters = [
         'objectID' => 'setObjectID',
         'appliedRules' => 'setAppliedRules',
+        'nbInnerQueries' => 'setNbInnerQueries',
     ];
 
     /**
@@ -63,6 +67,7 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
     protected static $getters = [
         'objectID' => 'getObjectID',
         'appliedRules' => 'getAppliedRules',
+        'nbInnerQueries' => 'getNbInnerQueries',
     ];
 
     /**
@@ -84,6 +89,9 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
         }
         if (isset($data['appliedRules'])) {
             $this->container['appliedRules'] = $data['appliedRules'];
+        }
+        if (isset($data['nbInnerQueries'])) {
+            $this->container['nbInnerQueries'] = $data['nbInnerQueries'];
         }
     }
 
@@ -209,6 +217,30 @@ class CompositionRunSearchResponse extends AbstractModel implements ModelInterfa
     public function setAppliedRules($appliedRules)
     {
         $this->container['appliedRules'] = $appliedRules;
+
+        return $this;
+    }
+
+    /**
+     * Gets nbInnerQueries.
+     *
+     * @return null|int
+     */
+    public function getNbInnerQueries()
+    {
+        return $this->container['nbInnerQueries'] ?? null;
+    }
+
+    /**
+     * Sets nbInnerQueries.
+     *
+     * @param null|int $nbInnerQueries Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value.
+     *
+     * @return self
+     */
+    public function setNbInnerQueries($nbInnerQueries)
+    {
+        $this->container['nbInnerQueries'] = $nbInnerQueries;
 
         return $this;
     }

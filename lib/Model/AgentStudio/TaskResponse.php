@@ -23,6 +23,7 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
      */
     protected static $modelTypes = [
         'output' => 'array<string,mixed>',
+        'probabilities' => 'array<string,mixed>',
     ];
 
     /**
@@ -32,6 +33,7 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
      */
     protected static $modelFormats = [
         'output' => null,
+        'probabilities' => null,
     ];
 
     /**
@@ -42,6 +44,7 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
      */
     protected static $attributeMap = [
         'output' => 'output',
+        'probabilities' => 'probabilities',
     ];
 
     /**
@@ -51,6 +54,7 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
      */
     protected static $setters = [
         'output' => 'setOutput',
+        'probabilities' => 'setProbabilities',
     ];
 
     /**
@@ -60,6 +64,7 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
      */
     protected static $getters = [
         'output' => 'getOutput',
+        'probabilities' => 'getProbabilities',
     ];
 
     /**
@@ -78,6 +83,9 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
     {
         if (isset($data['output'])) {
             $this->container['output'] = $data['output'];
+        }
+        if (isset($data['probabilities'])) {
+            $this->container['probabilities'] = $data['probabilities'];
         }
     }
 
@@ -179,6 +187,30 @@ class TaskResponse extends AbstractModel implements ModelInterface, \ArrayAccess
     public function setOutput($output)
     {
         $this->container['output'] = $output;
+
+        return $this;
+    }
+
+    /**
+     * Gets probabilities.
+     *
+     * @return null|array<string,mixed>
+     */
+    public function getProbabilities()
+    {
+        return $this->container['probabilities'] ?? null;
+    }
+
+    /**
+     * Sets probabilities.
+     *
+     * @param null|array<string,mixed> $probabilities Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field.
+     *
+     * @return self
+     */
+    public function setProbabilities($probabilities)
+    {
+        $this->container['probabilities'] = $probabilities;
 
         return $this;
     }

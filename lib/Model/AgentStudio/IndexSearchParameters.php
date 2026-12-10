@@ -30,6 +30,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'distinct' => '\Algolia\AlgoliaSearch\Model\AgentStudio\BooleanParam',
         'facets' => '\Algolia\AlgoliaSearch\Model\AgentStudio\FacetsParam',
         'custom' => 'array<string,mixed>',
+        'filters' => '\Algolia\AlgoliaSearch\Model\AgentStudio\FiltersParam',
     ];
 
     /**
@@ -46,6 +47,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'distinct' => null,
         'facets' => null,
         'custom' => null,
+        'filters' => null,
     ];
 
     /**
@@ -63,6 +65,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'distinct' => 'distinct',
         'facets' => 'facets',
         'custom' => 'custom',
+        'filters' => 'filters',
     ];
 
     /**
@@ -79,6 +82,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'distinct' => 'setDistinct',
         'facets' => 'setFacets',
         'custom' => 'setCustom',
+        'filters' => 'setFilters',
     ];
 
     /**
@@ -95,6 +99,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'distinct' => 'getDistinct',
         'facets' => 'getFacets',
         'custom' => 'getCustom',
+        'filters' => 'getFilters',
     ];
 
     /**
@@ -134,6 +139,9 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         }
         if (isset($data['custom'])) {
             $this->container['custom'] = $data['custom'];
+        }
+        if (isset($data['filters'])) {
+            $this->container['filters'] = $data['filters'];
         }
     }
 
@@ -397,6 +405,30 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
     public function setCustom($custom)
     {
         $this->container['custom'] = $custom;
+
+        return $this;
+    }
+
+    /**
+     * Gets filters.
+     *
+     * @return null|FiltersParam
+     */
+    public function getFilters()
+    {
+        return $this->container['filters'] ?? null;
+    }
+
+    /**
+     * Sets filters.
+     *
+     * @param null|FiltersParam $filters filters
+     *
+     * @return self
+     */
+    public function setFilters($filters)
+    {
+        $this->container['filters'] = $filters;
 
         return $this;
     }

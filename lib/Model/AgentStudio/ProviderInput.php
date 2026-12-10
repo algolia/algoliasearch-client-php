@@ -8,11 +8,11 @@ use Algolia\AlgoliaSearch\Model\AbstractModel;
 use Algolia\AlgoliaSearch\Model\ModelInterface;
 
 /**
- * ProviderInputNullable Class Doc Comment.
+ * ProviderInput Class Doc Comment.
  *
  * @category Class
  */
-class ProviderInputNullable extends AbstractModel implements ModelInterface, \ArrayAccess, \JsonSerializable
+class ProviderInput extends AbstractModel implements ModelInterface, \ArrayAccess, \JsonSerializable
 {
     /**
      * Array of property to type mappings. Used for (de)serialization.

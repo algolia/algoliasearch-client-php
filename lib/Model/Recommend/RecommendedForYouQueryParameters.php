@@ -31,6 +31,9 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
         'analytics' => 'bool',
         'clickAnalytics' => 'bool',
         'analyticsTags' => 'string[]',
+        'enableRules' => 'bool',
+        'ruleContexts' => 'string[]',
+        'getRankingInfo' => 'bool',
     ];
 
     /**
@@ -48,6 +51,9 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
         'analytics' => null,
         'clickAnalytics' => null,
         'analyticsTags' => null,
+        'enableRules' => null,
+        'ruleContexts' => null,
+        'getRankingInfo' => null,
     ];
 
     /**
@@ -66,6 +72,9 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
         'analytics' => 'analytics',
         'clickAnalytics' => 'clickAnalytics',
         'analyticsTags' => 'analyticsTags',
+        'enableRules' => 'enableRules',
+        'ruleContexts' => 'ruleContexts',
+        'getRankingInfo' => 'getRankingInfo',
     ];
 
     /**
@@ -83,6 +92,9 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
         'analytics' => 'setAnalytics',
         'clickAnalytics' => 'setClickAnalytics',
         'analyticsTags' => 'setAnalyticsTags',
+        'enableRules' => 'setEnableRules',
+        'ruleContexts' => 'setRuleContexts',
+        'getRankingInfo' => 'setGetRankingInfo',
     ];
 
     /**
@@ -100,6 +112,9 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
         'analytics' => 'getAnalytics',
         'clickAnalytics' => 'getClickAnalytics',
         'analyticsTags' => 'getAnalyticsTags',
+        'enableRules' => 'getEnableRules',
+        'ruleContexts' => 'getRuleContexts',
+        'getRankingInfo' => 'getGetRankingInfo',
     ];
 
     /**
@@ -142,6 +157,15 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
         }
         if (isset($data['analyticsTags'])) {
             $this->container['analyticsTags'] = $data['analyticsTags'];
+        }
+        if (isset($data['enableRules'])) {
+            $this->container['enableRules'] = $data['enableRules'];
+        }
+        if (isset($data['ruleContexts'])) {
+            $this->container['ruleContexts'] = $data['ruleContexts'];
+        }
+        if (isset($data['getRankingInfo'])) {
+            $this->container['getRankingInfo'] = $data['getRankingInfo'];
         }
     }
 
@@ -435,6 +459,78 @@ class RecommendedForYouQueryParameters extends AbstractModel implements ModelInt
     public function setAnalyticsTags($analyticsTags)
     {
         $this->container['analyticsTags'] = $analyticsTags;
+
+        return $this;
+    }
+
+    /**
+     * Gets enableRules.
+     *
+     * @return null|bool
+     */
+    public function getEnableRules()
+    {
+        return $this->container['enableRules'] ?? null;
+    }
+
+    /**
+     * Sets enableRules.
+     *
+     * @param null|bool $enableRules whether to enable rules
+     *
+     * @return self
+     */
+    public function setEnableRules($enableRules)
+    {
+        $this->container['enableRules'] = $enableRules;
+
+        return $this;
+    }
+
+    /**
+     * Gets ruleContexts.
+     *
+     * @return null|string[]
+     */
+    public function getRuleContexts()
+    {
+        return $this->container['ruleContexts'] ?? null;
+    }
+
+    /**
+     * Sets ruleContexts.
+     *
+     * @param null|string[] $ruleContexts Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.
+     *
+     * @return self
+     */
+    public function setRuleContexts($ruleContexts)
+    {
+        $this->container['ruleContexts'] = $ruleContexts;
+
+        return $this;
+    }
+
+    /**
+     * Gets getRankingInfo.
+     *
+     * @return null|bool
+     */
+    public function getGetRankingInfo()
+    {
+        return $this->container['getRankingInfo'] ?? null;
+    }
+
+    /**
+     * Sets getRankingInfo.
+     *
+     * @param null|bool $getRankingInfo whether the search response should include detailed ranking information
+     *
+     * @return self
+     */
+    public function setGetRankingInfo($getRankingInfo)
+    {
+        $this->container['getRankingInfo'] = $getRankingInfo;
 
         return $this;
     }

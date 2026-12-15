@@ -20,7 +20,7 @@ class Multifeed extends AbstractModel implements ModelInterface, \ArrayAccess, \
      * @var string[]
      */
     protected static $modelTypes = [
-        'feeds' => 'array<string,\Algolia\AlgoliaSearch\Model\Composition\FeedInjection>',
+        'feeds' => 'array<string,\Algolia\AlgoliaSearch\Model\Composition\InnerFeedID>',
         'feedsOrder' => 'string[]',
     ];
 
@@ -168,7 +168,7 @@ class Multifeed extends AbstractModel implements ModelInterface, \ArrayAccess, \
     /**
      * Gets feeds.
      *
-     * @return array<string,FeedInjection>
+     * @return array<string,InnerFeedID>
      */
     public function getFeeds()
     {
@@ -178,7 +178,7 @@ class Multifeed extends AbstractModel implements ModelInterface, \ArrayAccess, \
     /**
      * Sets feeds.
      *
-     * @param array<string,FeedInjection> $feeds A key-value store of Feed ID to Feed. Currently, the only supported Feed type is an Injection.
+     * @param array<string,InnerFeedID> $feeds a mapping of feed IDs to injection or passthrough feeds
      *
      * @return self
      */

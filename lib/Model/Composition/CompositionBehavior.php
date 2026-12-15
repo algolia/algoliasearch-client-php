@@ -12,7 +12,7 @@ use Algolia\AlgoliaSearch\Model\ModelInterface;
  *
  * @category Class
  *
- * @description An object containing either an `injection` or `multifeed` behavior schema, but not both.
+ * @description An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
  */
 class CompositionBehavior extends AbstractModel implements ModelInterface, \ArrayAccess, \JsonSerializable
 {
@@ -24,6 +24,7 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
     protected static $modelTypes = [
         'injection' => '\Algolia\AlgoliaSearch\Model\Composition\Injection',
         'multifeed' => '\Algolia\AlgoliaSearch\Model\Composition\Multifeed',
+        'passthrough' => '\Algolia\AlgoliaSearch\Model\Composition\Passthrough',
     ];
 
     /**
@@ -34,6 +35,7 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
     protected static $modelFormats = [
         'injection' => null,
         'multifeed' => null,
+        'passthrough' => null,
     ];
 
     /**
@@ -45,6 +47,7 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
     protected static $attributeMap = [
         'injection' => 'injection',
         'multifeed' => 'multifeed',
+        'passthrough' => 'passthrough',
     ];
 
     /**
@@ -55,6 +58,7 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
     protected static $setters = [
         'injection' => 'setInjection',
         'multifeed' => 'setMultifeed',
+        'passthrough' => 'setPassthrough',
     ];
 
     /**
@@ -65,6 +69,7 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
     protected static $getters = [
         'injection' => 'getInjection',
         'multifeed' => 'getMultifeed',
+        'passthrough' => 'getPassthrough',
     ];
 
     /**
@@ -86,6 +91,9 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
         }
         if (isset($data['multifeed'])) {
             $this->container['multifeed'] = $data['multifeed'];
+        }
+        if (isset($data['passthrough'])) {
+            $this->container['passthrough'] = $data['passthrough'];
         }
     }
 
@@ -155,6 +163,9 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
         if (!isset($this->container['multifeed']) || null === $this->container['multifeed']) {
             $invalidProperties[] = "'multifeed' can't be null";
         }
+        if (!isset($this->container['passthrough']) || null === $this->container['passthrough']) {
+            $invalidProperties[] = "'passthrough' can't be null";
+        }
 
         return $invalidProperties;
     }
@@ -214,6 +225,30 @@ class CompositionBehavior extends AbstractModel implements ModelInterface, \Arra
     public function setMultifeed($multifeed)
     {
         $this->container['multifeed'] = $multifeed;
+
+        return $this;
+    }
+
+    /**
+     * Gets passthrough.
+     *
+     * @return Passthrough
+     */
+    public function getPassthrough()
+    {
+        return $this->container['passthrough'] ?? null;
+    }
+
+    /**
+     * Sets passthrough.
+     *
+     * @param Passthrough $passthrough passthrough
+     *
+     * @return self
+     */
+    public function setPassthrough($passthrough)
+    {
+        $this->container['passthrough'] = $passthrough;
 
         return $this;
     }

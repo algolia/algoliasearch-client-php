@@ -21,7 +21,7 @@ class SearchResponse extends AbstractModel implements ModelInterface, \ArrayAcce
      */
     protected static $modelTypes = [
         'compositions' => '\Algolia\AlgoliaSearch\Model\Composition\CompositionsSearchResponse',
-        'results' => '\Algolia\AlgoliaSearch\Model\Composition\SearchResultsItem[]',
+        'results' => '\Algolia\AlgoliaSearch\Model\Composition\FeedResult[]',
         'errors' => '\Algolia\AlgoliaSearch\Model\Composition\ProcessingError[]',
     ];
 
@@ -200,7 +200,7 @@ class SearchResponse extends AbstractModel implements ModelInterface, \ArrayAcce
     /**
      * Gets results.
      *
-     * @return SearchResultsItem[]
+     * @return FeedResult[]
      */
     public function getResults()
     {
@@ -210,7 +210,7 @@ class SearchResponse extends AbstractModel implements ModelInterface, \ArrayAcce
     /**
      * Sets results.
      *
-     * @param SearchResultsItem[] $results search results
+     * @param FeedResult[] $results search result sets or provider payloads, in feed order
      *
      * @return self
      */

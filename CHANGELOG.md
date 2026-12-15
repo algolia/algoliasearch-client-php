@@ -1,3 +1,7 @@
+## [4.58.0](https://github.com/algolia/algoliasearch-client-php/compare/4.57.0...4.58.0)
+
+- [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
+
 ## [4.57.0](https://github.com/algolia/algoliasearch-client-php/compare/4.56.0...4.57.0)
 
 - [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)

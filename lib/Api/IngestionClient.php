@@ -77,7 +77,7 @@ use GuzzleHttp\Psr7\Query;
  */
 class IngestionClient
 {
-    public const VERSION = '4.57.0';
+    public const VERSION = '4.58.0';
 
     /**
      * @var ApiWrapperInterface

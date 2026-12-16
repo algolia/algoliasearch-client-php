@@ -39,6 +39,7 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'events' => '\Algolia\AlgoliaSearch\Model\AgentStudio\MessageEvent[]',
         'guardrail' => '\Algolia\AlgoliaSearch\Model\AgentStudio\GuardrailOutcome',
         'metadata' => 'array<string,mixed>',
+        'promptShortcut' => '\Algolia\AlgoliaSearch\Model\AgentStudio\PromptShortcutResponse',
     ];
 
     /**
@@ -64,6 +65,7 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'events' => null,
         'guardrail' => null,
         'metadata' => null,
+        'promptShortcut' => null,
     ];
 
     /**
@@ -90,6 +92,7 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'events' => 'events',
         'guardrail' => 'guardrail',
         'metadata' => 'metadata',
+        'promptShortcut' => 'promptShortcut',
     ];
 
     /**
@@ -115,6 +118,7 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'events' => 'setEvents',
         'guardrail' => 'setGuardrail',
         'metadata' => 'setMetadata',
+        'promptShortcut' => 'setPromptShortcut',
     ];
 
     /**
@@ -140,6 +144,7 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'events' => 'getEvents',
         'guardrail' => 'getGuardrail',
         'metadata' => 'getMetadata',
+        'promptShortcut' => 'getPromptShortcut',
     ];
 
     /**
@@ -206,6 +211,9 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         }
         if (isset($data['metadata'])) {
             $this->container['metadata'] = $data['metadata'];
+        }
+        if (isset($data['promptShortcut'])) {
+            $this->container['promptShortcut'] = $data['promptShortcut'];
         }
     }
 
@@ -706,6 +714,30 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
     public function setMetadata($metadata)
     {
         $this->container['metadata'] = $metadata;
+
+        return $this;
+    }
+
+    /**
+     * Gets promptShortcut.
+     *
+     * @return null|PromptShortcutResponse
+     */
+    public function getPromptShortcut()
+    {
+        return $this->container['promptShortcut'] ?? null;
+    }
+
+    /**
+     * Sets promptShortcut.
+     *
+     * @param null|PromptShortcutResponse $promptShortcut promptShortcut
+     *
+     * @return self
+     */
+    public function setPromptShortcut($promptShortcut)
+    {
+        $this->container['promptShortcut'] = $promptShortcut;
 
         return $this;
     }

@@ -590,17 +590,18 @@ class AgentStudioClient
      * Required API Key ACLs:
      *  - logs
      *
-     * @param string $agentId        The agentId. (required)
-     * @param string $startDate      Filter conversations created after this date (format: YYYY-MM-DD). (optional)
-     * @param string $endDate        Filter conversations created before this date (format: YYYY-MM-DD). (optional)
-     * @param bool   $ephemeral      Filter by ephemeral (not retained) conversations; omit to include both. (optional)
-     * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
+     * @param string $agentId                 The agentId. (required)
+     * @param string $startDate               Filter conversations created after this date (format: YYYY-MM-DD). (optional)
+     * @param string $endDate                 Filter conversations created before this date (format: YYYY-MM-DD). (optional)
+     * @param bool   $ephemeral               Filter by ephemeral (not retained) conversations; omit to include both. (optional)
+     * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param array  $requestOptions          the requestOptions to send along with the query, they will be merged with the transporter requestOptions
      *
      * @return array<string, mixed>|ConversationFullResponse[]
      */
-    public function exportConversations($agentId, $startDate = null, $endDate = null, $ephemeral = null, $requestOptions = [])
+    public function exportConversations($agentId, $startDate = null, $endDate = null, $ephemeral = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
     {
-        $response = $this->exportConversationsWithHttpInfo($agentId, $startDate, $endDate, $ephemeral, $requestOptions);
+        $response = $this->exportConversationsWithHttpInfo($agentId, $startDate, $endDate, $ephemeral, $xAlgoliaSecureUserToken, $requestOptions);
 
         return $response->getData();
     }
@@ -2139,15 +2140,16 @@ class AgentStudioClient
      * Required API Key ACLs:
      *  - logs
      *
-     * @param string $agentId        The agentId. (required)
-     * @param string $startDate      Filter conversations created after this date (format: YYYY-MM-DD). (optional)
-     * @param string $endDate        Filter conversations created before this date (format: YYYY-MM-DD). (optional)
-     * @param bool   $ephemeral      Filter by ephemeral (not retained) conversations; omit to include both. (optional)
-     * @param array  $requestOptions Request options
+     * @param string $agentId                 The agentId. (required)
+     * @param string $startDate               Filter conversations created after this date (format: YYYY-MM-DD). (optional)
+     * @param string $endDate                 Filter conversations created before this date (format: YYYY-MM-DD). (optional)
+     * @param bool   $ephemeral               Filter by ephemeral (not retained) conversations; omit to include both. (optional)
+     * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param array  $requestOptions          Request options
      *
      * @return AlgoliaResponse
      */
-    public function exportConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $ephemeral = null, $requestOptions = [])
+    public function exportConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $ephemeral = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
     {
         // verify the required parameter 'agentId' is set
         if (!isset($agentId)) {
@@ -2187,6 +2189,8 @@ class AgentStudioClient
                 $resourcePath
             );
         }
+
+        $headers['X-Algolia-Secure-User-Token'] = $xAlgoliaSecureUserToken;
 
         return $this->sendRequestWithHttpInfo('GET', $resourcePath, $headers, $queryParameters, $httpBody, $requestOptions);
     }

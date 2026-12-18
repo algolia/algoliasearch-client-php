@@ -1,0 +1,11 @@
+# Keep development-only files out of the archives Composer downloads.
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.openapi-generator-ignore export-ignore
+/.php-cs-fixer.dist.php export-ignore
+/AGENTS.md export-ignore
+/composer.lock export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml.dist export-ignore
+/tests export-ignore
